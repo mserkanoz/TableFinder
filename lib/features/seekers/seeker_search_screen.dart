@@ -108,7 +108,10 @@ class _SeekerSearchScreenState extends State<SeekerSearchScreen> {
           const SizedBox(height: 16),
           if (_error != null) Text(_error!, style: TextStyle(color: Theme.of(context).colorScheme.error)),
           if (_searched && _results.isEmpty && !_loading && _error == null)
-            Padding(padding: const EdgeInsets.all(24), child: Text(l10n.noSeekerResults, textAlign: TextAlign.center)),
+            Padding(
+              padding: const EdgeInsets.all(24),
+              child: Text('${l10n.noSeekerResults}\n\n${l10n.seekerSearchHint}', textAlign: TextAlign.center),
+            ),
           for (final p in _results)
             SeekerCard(
               post: p,

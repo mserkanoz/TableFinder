@@ -136,7 +136,8 @@ class _GameFacts extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        _row(Icons.flag_outlined, l10n.statusLabel, gameStatusLabel(l10n, g.status)),
+        _row(Icons.flag_outlined, l10n.statusLabel,
+            g.isExpired ? l10n.statusPassed : gameStatusLabel(l10n, g.status)),
         _row(Icons.menu_book_outlined, l10n.systemLabel, systemLabel(l10n, g.system)),
         _row(Icons.place_outlined, l10n.platformLabel, gameWhere(l10n, g)),
         _row(
@@ -211,6 +212,7 @@ class _OwnerApplications extends StatelessWidget {
             Text('${l10n.applicationsTitle} (${apps?.length ?? 0})',
                 style: Theme.of(context).textTheme.titleMedium),
             const SizedBox(height: 8),
+            if (game.isExpired) _InfoCard(l10n.gamePassedOwner),
             if (apps == null)
               const Center(child: CircularProgressIndicator())
             else if (apps.isEmpty)
@@ -261,10 +263,12 @@ class _OwnerApplications extends StatelessWidget {
                                   onPressed: () => _run(context, () => repo.reject(game, a)),
                                   child: Text(l10n.reject),
                                 ),
-                                FilledButton(
-                                  onPressed: () => _run(context, () => repo.accept(game, a.applicantUid)),
-                                  child: Text(l10n.accept),
-                                ),
+                                // The server rules also refuse this for past one-shots.
+                                if (!game.isExpired)
+                                  FilledButton(
+                                    onPressed: () => _run(context, () => repo.accept(game, a.applicantUid)),
+                                    child: Text(l10n.accept),
+                                  ),
                               ],
                               if (a.isAccepted)
                                 TextButton(
@@ -323,7 +327,8 @@ class _ApplicantPanel extends StatelessWidget {
           return const Center(child: CircularProgressIndicator());
         }
         final app = snapshot.data;
-        final canApply = game.status == 'open' && (app == null || app.status == 'withdrawn');
+        final canApply =
+            game.status == 'open' && !game.isExpired && (app == null || app.status == 'withdrawn');
 
         return Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -358,7 +363,7 @@ class _ApplicantPanel extends StatelessWidget {
                 label: Text(app == null ? l10n.apply : l10n.applyAgain),
               )
             else if (app == null || app.status == 'withdrawn')
-              _InfoCard(l10n.gameNotOpen),
+              _InfoCard(game.isExpired ? l10n.gamePassed : l10n.gameNotOpen),
           ],
         );
       },

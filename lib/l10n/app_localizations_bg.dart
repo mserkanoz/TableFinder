@@ -425,7 +425,8 @@ class AppLocalizationsBg extends AppLocalizations {
   String get mySeekerPosts => 'Моите обяви „Търся група“';
 
   @override
-  String get noSeekerPostsYet => 'Все още нямаш обяви „Търся група“.';
+  String get noSeekerPostsYet =>
+      'Все още нямаш обяви „Търся група“. Публикувай една, за да те намерят и поканят DM-ите.';
 
   @override
   String get seekerLimitReached =>
@@ -633,4 +634,26 @@ class AppLocalizationsBg extends AppLocalizations {
 
   @override
   String get done => 'Готово';
+
+  @override
+  String get lfgTipTitle => 'Искаш ли DM-ите да те намерят?';
+
+  @override
+  String get lfgTipBody =>
+      'Публикувай обява „Търся група“ и DM-ите ще могат да те намерят в „Намери играчи“ и да те поканят на масата си.';
+
+  @override
+  String get seekerSearchHint =>
+      'Тук се показват само играчи, публикували обява „Търся група“.';
+
+  @override
+  String get gamePassed =>
+      'Датата на тази игра е минала и тя вече не приема кандидатури.';
+
+  @override
+  String get gamePassedOwner =>
+      'Датата на тази игра е минала. Не можеш да приемаш нови играчи, но можеш да откажеш чакащите кандидатури.';
+
+  @override
+  String get statusPassed => 'Датата е минала';
 }

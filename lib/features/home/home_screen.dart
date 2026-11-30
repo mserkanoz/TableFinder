@@ -1,5 +1,6 @@
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 import '../../data/game_options.dart';
 import '../../data/option_labels.dart';
@@ -117,26 +118,33 @@ class HomeScreen extends StatelessWidget {
           if (isPlayer)
             StreamBuilder<List<SeekerPost>>(
               stream: SeekerRepository.instance.watchMine(user.uid),
-              builder: (context, posts) => _ButtonRow(
-                left: FilledButton.icon(
-                  onPressed: () => _push(context, GameSearchScreen(uid: user.uid, profile: profile)),
-                  icon: const Icon(Icons.search),
-                  label: Text(l10n.findGame),
-                ),
-                right: FilledButton.tonalIcon(
-                  onPressed: posts.data == null
-                      ? null
-                      : posts.data!.length >= maxSeekerPosts
-                          ? () => ScaffoldMessenger.of(context)
-                              .showSnackBar(SnackBar(content: Text(l10n.seekerLimitReached)))
-                          : () => _push(
-                              context,
-                              SeekerFormScreen(uid: user.uid, profile: profile, existing: posts.data!),
-                            ),
-                  icon: const Icon(Icons.campaign_outlined),
-                  label: Text(l10n.postSeeker),
-                ),
-              ),
+              builder: (context, posts) {
+                void postSeeker() =>
+                    _push(context, SeekerFormScreen(uid: user.uid, profile: profile, existing: posts.data!));
+                return Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    _ButtonRow(
+                      left: FilledButton.icon(
+                        onPressed: () => _push(context, GameSearchScreen(uid: user.uid, profile: profile)),
+                        icon: const Icon(Icons.search),
+                        label: Text(l10n.findGame),
+                      ),
+                      right: FilledButton.tonalIcon(
+                        onPressed: posts.data == null
+                            ? null
+                            : posts.data!.length >= maxSeekerPosts
+                                ? () => ScaffoldMessenger.of(context)
+                                    .showSnackBar(SnackBar(content: Text(l10n.seekerLimitReached)))
+                                : postSeeker,
+                        icon: const Icon(Icons.campaign_outlined),
+                        label: Text(l10n.postSeeker),
+                      ),
+                    ),
+                    if (posts.data?.isEmpty ?? false) _LfgTip(onPost: postSeeker),
+                  ],
+                );
+              },
             ),
           if (isPlayer) _MyInvites(uid: user.uid, onOpen: openGame, heading: _heading(context, l10n.myInvites)),
           if (isDm) ...[
@@ -218,6 +226,65 @@ class _ButtonRow extends StatelessWidget {
         padding: const EdgeInsets.only(bottom: 8),
         child: Row(children: [Expanded(child: left), const SizedBox(width: 12), Expanded(child: right)]),
       );
+}
+
+/// Nudges players without an LFG post to create one, since DMs can only find
+/// players through those posts. Dismissing it is remembered on this device.
+class _LfgTip extends StatefulWidget {
+  const _LfgTip({required this.onPost});
+
+  final VoidCallback onPost;
+
+  @override
+  State<_LfgTip> createState() => _LfgTipState();
+}
+
+class _LfgTipState extends State<_LfgTip> {
+  static const _prefKey = 'lfgTipDismissed';
+  bool _visible = false;
+
+  @override
+  void initState() {
+    super.initState();
+    SharedPreferences.getInstance().then((prefs) {
+      if (mounted && !(prefs.getBool(_prefKey) ?? false)) setState(() => _visible = true);
+    });
+  }
+
+  Future<void> _dismiss() async {
+    setState(() => _visible = false);
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.setBool(_prefKey, true);
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    if (!_visible) return const SizedBox.shrink();
+    final l10n = AppLocalizations.of(context);
+    final theme = Theme.of(context);
+    return Card(
+      color: theme.colorScheme.secondaryContainer,
+      child: Padding(
+        padding: const EdgeInsets.fromLTRB(16, 8, 8, 8),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Row(
+              children: [
+                Expanded(child: Text(l10n.lfgTipTitle, style: theme.textTheme.titleSmall)),
+                IconButton(tooltip: l10n.dismiss, icon: const Icon(Icons.close), onPressed: _dismiss),
+              ],
+            ),
+            Padding(padding: const EdgeInsets.only(right: 8), child: Text(l10n.lfgTipBody)),
+            Align(
+              alignment: Alignment.centerRight,
+              child: TextButton(onPressed: widget.onPost, child: Text(l10n.postSeeker)),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
 }
 
 /// Pending invitations; renders nothing (not even the heading) when empty.

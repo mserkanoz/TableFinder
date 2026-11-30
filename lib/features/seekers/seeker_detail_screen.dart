@@ -182,7 +182,7 @@ class _InviteSheet extends StatelessWidget {
           builder: (context, invited) => StreamBuilder<Map<String, String>>(
             stream: ApplicationRepository.instance.watchStatusesForOwner(dmUid, playerUid),
             builder: (context, applied) {
-              final open = games.data?.where((g) => g.status == 'open').toList();
+              final open = games.data?.where((g) => g.status == 'open' && !g.isExpired).toList();
               if (open == null || !invited.hasData || !applied.hasData) {
                 return const Padding(
                   padding: EdgeInsets.all(32),

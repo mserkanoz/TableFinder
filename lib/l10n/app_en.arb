@@ -17,7 +17,6 @@
     }
   },
   "signOut": "Sign out",
-
   "profileSetupTitle": "Create your profile",
   "profileEditTitle": "Edit profile",
   "nicknameLabel": "Nickname",
@@ -43,7 +42,6 @@
   "locationRequired": "Select a province and a district.",
   "save": "Save",
   "saveFailed": "Could not save. Please try again.",
-
   "postGame": "Post a game",
   "findGame": "Find a game",
   "myTables": "My tables",
@@ -78,8 +76,12 @@
   "seatsSummary": "{open}/{total} seats open",
   "@seatsSummary": {
     "placeholders": {
-      "open": {"type": "int"},
-      "total": {"type": "int"}
+      "open": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
     }
   },
   "gameLanguageLabel": "Game language",
@@ -94,12 +96,16 @@
   "pricePerSession": "{price} / session",
   "@pricePerSession": {
     "placeholders": {
-      "price": {"type": "String"}
+      "price": {
+        "type": "String"
+      }
     }
   },
   "@priceLabel": {
     "placeholders": {
-      "currency": {"type": "String"}
+      "currency": {
+        "type": "String"
+      }
     }
   },
   "descriptionLabel": "Description",
@@ -117,7 +123,9 @@
   "hostedBy": "DM: {name}",
   "@hostedBy": {
     "placeholders": {
-      "name": {"type": "String"}
+      "name": {
+        "type": "String"
+      }
     }
   },
   "edit": "Edit",
@@ -154,7 +162,9 @@
   "removePlayerConfirm": "Remove {name} from the table? Their seat will open up again.",
   "@removePlayerConfirm": {
     "placeholders": {
-      "name": {"type": "String"}
+      "name": {
+        "type": "String"
+      }
     }
   },
   "playerRoleNeeded": "Add the Player role to your profile to apply.",
@@ -164,7 +174,9 @@
   "pendingApplications": "{count, plural, =1{1 new application} other{{count} new applications}}",
   "@pendingApplications": {
     "placeholders": {
-      "count": {"type": "int"}
+      "count": {
+        "type": "int"
+      }
     }
   },
   "actionFailed": "Something went wrong. Please try again.",
@@ -172,7 +184,7 @@
   "postSeeker": "Post LFG",
   "findPlayers": "Find players",
   "mySeekerPosts": "My LFG posts",
-  "noSeekerPostsYet": "You have no \"looking for group\" posts yet.",
+  "noSeekerPostsYet": "You have no \"looking for group\" posts yet. Post one so DMs can find and invite you.",
   "seekerLimitReached": "You can have up to 3 posts. Delete one to add another.",
   "newSeekerTitle": "Looking for a group",
   "editSeekerTitle": "Edit LFG post",
@@ -190,7 +202,9 @@
   "postedBy": "Player: {name}",
   "@postedBy": {
     "placeholders": {
-      "name": {"type": "String"}
+      "name": {
+        "type": "String"
+      }
     }
   },
   "inviteToTable": "Invite to my table",
@@ -202,8 +216,12 @@
   "inviteText": "{dm} invited you to {game}",
   "@inviteText": {
     "placeholders": {
-      "dm": {"type": "String"},
-      "game": {"type": "String"}
+      "dm": {
+        "type": "String"
+      },
+      "game": {
+        "type": "String"
+      }
     }
   },
   "dismiss": "Dismiss",
@@ -223,7 +241,9 @@
   "blockConfirm": "Block {name}? You won't see their listings or invitations, and they can't apply to your games or invite you.",
   "@blockConfirm": {
     "placeholders": {
-      "name": {"type": "String"}
+      "name": {
+        "type": "String"
+      }
     }
   },
   "userBlocked": "User blocked.",
@@ -251,7 +271,19 @@
   "countryBulgaria": "Bulgaria",
   "systemUndecided": "Not sure yet / new to RPGs",
   "allSystems": "All systems ({count})…",
-  "@allSystems": {"placeholders": {"count": {"type": "int"}}},
+  "@allSystems": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "searchSystemsHint": "Search systems…",
-  "done": "Done"
+  "done": "Done",
+  "lfgTipTitle": "Want DMs to find you?",
+  "lfgTipBody": "Post a \"looking for group\" ad and DMs can find you in Find players and invite you to their tables.",
+  "seekerSearchHint": "Only players who posted a \"looking for group\" ad appear here.",
+  "gamePassed": "This game's date has passed, so it no longer takes applications.",
+  "gamePassedOwner": "This game's date has passed. You can't accept new players, but you can reject pending applications.",
+  "statusPassed": "Date passed"
 }

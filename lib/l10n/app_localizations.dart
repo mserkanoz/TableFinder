@@ -877,7 +877,7 @@ abstract class AppLocalizations {
   /// No description provided for @noSeekerPostsYet.
   ///
   /// In en, this message translates to:
-  /// **'You have no \"looking for group\" posts yet.'**
+  /// **'You have no \"looking for group\" posts yet. Post one so DMs can find and invite you.'**
   String get noSeekerPostsYet;
 
   /// No description provided for @seekerLimitReached.
@@ -1263,6 +1263,42 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Done'**
   String get done;
+
+  /// No description provided for @lfgTipTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Want DMs to find you?'**
+  String get lfgTipTitle;
+
+  /// No description provided for @lfgTipBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Post a \"looking for group\" ad and DMs can find you in Find players and invite you to their tables.'**
+  String get lfgTipBody;
+
+  /// No description provided for @seekerSearchHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Only players who posted a \"looking for group\" ad appear here.'**
+  String get seekerSearchHint;
+
+  /// No description provided for @gamePassed.
+  ///
+  /// In en, this message translates to:
+  /// **'This game\'s date has passed, so it no longer takes applications.'**
+  String get gamePassed;
+
+  /// No description provided for @gamePassedOwner.
+  ///
+  /// In en, this message translates to:
+  /// **'This game\'s date has passed. You can\'t accept new players, but you can reject pending applications.'**
+  String get gamePassedOwner;
+
+  /// No description provided for @statusPassed.
+  ///
+  /// In en, this message translates to:
+  /// **'Date passed'**
+  String get statusPassed;
 }
 
 class _AppLocalizationsDelegate

@@ -419,7 +419,8 @@ class AppLocalizationsTr extends AppLocalizations {
   String get mySeekerPosts => 'Grup ilanlarım';
 
   @override
-  String get noSeekerPostsYet => 'Henüz \"grup arıyorum\" ilanın yok.';
+  String get noSeekerPostsYet =>
+      'Henüz grup ilanın yok. Bir ilan açarsan DM\'ler seni bulup davet edebilir.';
 
   @override
   String get seekerLimitReached =>
@@ -626,4 +627,25 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get done => 'Tamam';
+
+  @override
+  String get lfgTipTitle => 'DM\'lerin seni bulmasını ister misin?';
+
+  @override
+  String get lfgTipBody =>
+      'Bir grup ilanı açarsan DM\'ler seni \"Oyuncu ara\" bölümünde bulup masalarına davet edebilir.';
+
+  @override
+  String get seekerSearchHint =>
+      'Burada sadece grup ilanı açmış oyuncular görünür.';
+
+  @override
+  String get gamePassed => 'Bu oyunun tarihi geçti, artık başvuru alınmıyor.';
+
+  @override
+  String get gamePassedOwner =>
+      'Bu oyunun tarihi geçti. Yeni oyuncu kabul edemezsin ama bekleyen başvuruları reddedebilirsin.';
+
+  @override
+  String get statusPassed => 'Tarihi geçti';
 }

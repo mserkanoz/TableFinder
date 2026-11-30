@@ -63,7 +63,7 @@ class GameCard extends StatelessWidget {
                   Expanded(child: Text(g.title, style: theme.textTheme.titleMedium)),
                   if (showStatus)
                     Chip(
-                      label: Text(gameStatusLabel(l10n, g.status)),
+                      label: Text(g.isExpired ? l10n.statusPassed : gameStatusLabel(l10n, g.status)),
                       visualDensity: VisualDensity.compact,
                     ),
                 ],

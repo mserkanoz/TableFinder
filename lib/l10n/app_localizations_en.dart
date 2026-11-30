@@ -427,7 +427,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get mySeekerPosts => 'My LFG posts';
 
   @override
-  String get noSeekerPostsYet => 'You have no \"looking for group\" posts yet.';
+  String get noSeekerPostsYet =>
+      'You have no \"looking for group\" posts yet. Post one so DMs can find and invite you.';
 
   @override
   String get seekerLimitReached =>
@@ -635,4 +636,26 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get done => 'Done';
+
+  @override
+  String get lfgTipTitle => 'Want DMs to find you?';
+
+  @override
+  String get lfgTipBody =>
+      'Post a \"looking for group\" ad and DMs can find you in Find players and invite you to their tables.';
+
+  @override
+  String get seekerSearchHint =>
+      'Only players who posted a \"looking for group\" ad appear here.';
+
+  @override
+  String get gamePassed =>
+      'This game\'s date has passed, so it no longer takes applications.';
+
+  @override
+  String get gamePassedOwner =>
+      'This game\'s date has passed. You can\'t accept new players, but you can reject pending applications.';
+
+  @override
+  String get statusPassed => 'Date passed';
 }
