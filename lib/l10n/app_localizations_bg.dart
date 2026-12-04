@@ -622,6 +622,21 @@ class AppLocalizationsBg extends AppLocalizations {
   String get countryBulgaria => 'България';
 
   @override
+  String get countryUnitedKingdom => 'Обединено кралство';
+
+  @override
+  String get countryIreland => 'Ирландия';
+
+  @override
+  String get regionLabel => 'Регион';
+
+  @override
+  String get countyLabel => 'Графство';
+
+  @override
+  String get townLabel => 'Град';
+
+  @override
   String get systemUndecided => 'Все още не знам / начинаещ';
 
   @override

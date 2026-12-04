@@ -2,21 +2,53 @@ import 'package:intl/intl.dart';
 
 import '../l10n/app_localizations.dart';
 import 'bulgaria_locations.dart';
+import 'ireland_locations.dart';
 import 'turkey_locations.dart';
+import 'uk_locations.dart';
 
-/// Supported countries. Documents without a `country` field are Turkish
-/// (they predate multi-country support).
-const countryIds = ['TR', 'BG'];
+/// Supported countries (ISO 3166-1 alpha-2; the UK is 'GB'). Documents without
+/// a `country` field are Turkish (they predate multi-country support). A code
+/// this version doesn't know (a country added later) is kept as is: it has no
+/// places, so its in-person listings show no location instead of a wrong one.
+const countryIds = ['TR', 'BG', 'GB', 'IE'];
 const defaultCountry = 'TR';
 
-String countryOrDefault(Object? value) => value is String && countryIds.contains(value) ? value : defaultCountry;
+String countryOrDefault(Object? value) => value is String && value.isNotEmpty ? value : defaultCountry;
 
-String countryLabel(AppLocalizations l10n, String id) => id == 'BG' ? l10n.countryBulgaria : l10n.countryTurkey;
+String countryLabel(AppLocalizations l10n, String id) => switch (id) {
+      'BG' => l10n.countryBulgaria,
+      'GB' => l10n.countryUnitedKingdom,
+      'IE' => l10n.countryIreland,
+      'TR' => l10n.countryTurkey,
+      _ => id,
+    };
 
-/// Default country for a new profile, from the device language.
-String countryForLanguage(String languageCode) => languageCode == 'bg' ? 'BG' : defaultCountry;
+/// Label of the first location level: il / oblast / region / county.
+String provinceLevelLabel(AppLocalizations l10n, String country) => switch (country) {
+      'GB' => l10n.regionLabel,
+      'IE' => l10n.countyLabel,
+      _ => l10n.cityLabel,
+    };
 
-List<Province> provincesOf(String country) => country == 'BG' ? bulgarianProvinces : provinces;
+/// Label of the second location level: ilçe / municipality / town.
+String districtLevelLabel(AppLocalizations l10n, String country) =>
+    country == 'GB' || country == 'IE' ? l10n.townLabel : l10n.districtLabel;
+
+/// Default country for a new profile, from the device locale.
+String countryForLocale(String languageCode, String? countryCode) => switch ((languageCode, countryCode)) {
+      ('bg', _) => 'BG',
+      (_, 'GB') => 'GB',
+      (_, 'IE') => 'IE',
+      _ => defaultCountry,
+    };
+
+List<Province> provincesOf(String country) => switch (country) {
+      'BG' => bulgarianProvinces,
+      'GB' => ukRegions,
+      'IE' => irishCounties,
+      'TR' => provinces,
+      _ => const [],
+    };
 
 Province? provinceOf(String country, int? code) {
   final list = provincesOf(country);
@@ -39,7 +71,7 @@ List<Province> provincesSortedOf(String country, String uiLanguage) =>
 List<String> districtsSortedOf(Province p, String uiLanguage) =>
     [...p.districts]..sort((a, b) => compareTurkish(districtName(p, a, uiLanguage), districtName(p, b, uiLanguage)));
 
-/// "Kadıköy, İstanbul" / "Младост, София (столица), България".
+/// "Kadıköy, İstanbul" / "Младост, София (столица), България" / "Leeds, Yorkshire and the Humber, United Kingdom".
 String placeLabel(AppLocalizations l10n, String uiLanguage, String country, int? cityCode, String? district) {
   final p = provinceOf(country, cityCode);
   if (p == null) return '';
@@ -50,16 +82,28 @@ String placeLabel(AppLocalizations l10n, String uiLanguage, String country, int?
   ].join(', ');
 }
 
-// Prices: Turkey in lira; Bulgaria in euro (since 1 Jan 2026) with the lev
-// equivalent at the fixed conversion rate for people still thinking in leva.
+// Prices: Turkey in lira; the UK in pounds; Bulgaria (since 1 Jan 2026) and
+// Ireland in euro. Bulgarian prices also show the lev equivalent at the fixed
+// conversion rate for people still thinking in leva.
 const bgnPerEur = 1.95583;
 
-String currencyFor(String country) => country == 'BG' ? 'EUR' : 'TRY';
+String currencyFor(String country) => switch (country) {
+      'BG' || 'IE' => 'EUR',
+      'GB' => 'GBP',
+      'TR' => 'TRY',
+      _ => '',
+    };
 
-String currencySymbol(String currency) => currency == 'EUR' ? '€' : '₺';
+String currencySymbol(String currency) => switch (currency) {
+      'EUR' => '€',
+      'GBP' => '£',
+      'TRY' => '₺',
+      _ => currency.isEmpty ? '' : '$currency ',
+    };
 
-String formatPrice(int price, String currency, String locale) {
-  if (currency != 'EUR') return '₺$price';
+String formatPrice(int price, String currency, String locale, {String? country}) {
+  final text = '${currencySymbol(currency)}$price';
+  if (country != 'BG') return text;
   final leva = NumberFormat('#,##0.00', locale).format(price * bgnPerEur);
-  return '€$price (≈$leva лв)';
+  return '$text (≈$leva лв)';
 }

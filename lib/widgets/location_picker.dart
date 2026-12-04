@@ -38,25 +38,24 @@ class LocationPicker extends StatelessWidget {
     return LayoutBuilder(
       builder: (context, constraints) => Column(
         children: [
-          SizedBox(
-            width: double.infinity,
-            child: SegmentedButton<String>(
-              showSelectedIcon: false,
-              segments: [
-                for (final id in countryIds) ButtonSegment(value: id, label: Text(countryLabel(l10n, id))),
-              ],
-              selected: {country},
-              onSelectionChanged: (s) {
-                if (s.first != country) onChanged(s.first, null, null);
-              },
-            ),
+          // Four countries no longer fit a segmented button on a phone.
+          DropdownMenu<String>(
+            width: constraints.maxWidth,
+            label: Text(l10n.countryFieldLabel),
+            initialSelection: country,
+            dropdownMenuEntries: [
+              for (final id in countryIds) DropdownMenuEntry(value: id, label: countryLabel(l10n, id)),
+            ],
+            onSelected: (id) {
+              if (id != null && id != country) onChanged(id, null, null);
+            },
           ),
           const SizedBox(height: 12),
           DropdownMenu<int>(
             // Rebuild when the country changes so the old province is cleared.
             key: ValueKey('city-$country'),
             width: constraints.maxWidth,
-            label: Text(l10n.cityLabel),
+            label: Text(provinceLevelLabel(l10n, country)),
             initialSelection: cityCode ?? (any != null ? _anyCity : null),
             enableFilter: true,
             requestFocusOnTap: true,
@@ -76,7 +75,7 @@ class LocationPicker extends StatelessWidget {
             // Rebuild when the province changes so the old district is cleared.
             key: ValueKey('district-$country-$cityCode'),
             width: constraints.maxWidth,
-            label: Text(l10n.districtLabel),
+            label: Text(districtLevelLabel(l10n, country)),
             enabled: province != null,
             initialSelection: district ?? (any != null && province != null ? _anyDistrict : null),
             enableFilter: true,

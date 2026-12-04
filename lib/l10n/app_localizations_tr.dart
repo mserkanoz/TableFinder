@@ -615,6 +615,21 @@ class AppLocalizationsTr extends AppLocalizations {
   String get countryBulgaria => 'Bulgaristan';
 
   @override
+  String get countryUnitedKingdom => 'Birleşik Krallık';
+
+  @override
+  String get countryIreland => 'İrlanda';
+
+  @override
+  String get regionLabel => 'Bölge';
+
+  @override
+  String get countyLabel => 'Kontluk';
+
+  @override
+  String get townLabel => 'Şehir / kasaba';
+
+  @override
   String get systemUndecided => 'Henüz bilmiyorum / yeniyim';
 
   @override

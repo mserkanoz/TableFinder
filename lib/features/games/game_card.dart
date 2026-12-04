@@ -16,7 +16,7 @@ String gameWhere(AppLocalizations l10n, GameListing g) {
 
 /// "₺150 / session", "€10 (≈19,56 лв) / session" or "Free".
 String gamePrice(AppLocalizations l10n, GameListing g) => g.paid && g.price != null
-    ? l10n.pricePerSession(formatPrice(g.price!, g.currency, l10n.localeName))
+    ? l10n.pricePerSession(formatPrice(g.price!, g.currency, l10n.localeName, country: g.country))
     : l10n.free;
 
 String formatSessionTime(BuildContext context, DateTime t) {

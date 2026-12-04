@@ -33,12 +33,12 @@ service cloud.firestore {
 
     // Countries; documents written before multi-country support have no field.
     function validCountry(d) {
-      return d.get('country', 'TR') in ['TR', 'BG'];
+      return d.get('country', 'TR') in ['TR', 'BG', 'GB', 'IE'];
     }
 
     function validCityCode(d) {
       return d.cityCode is int && d.cityCode >= 1
-        && d.cityCode <= (d.get('country', 'TR') == 'BG' ? 28 : 81);
+        && d.cityCode <= {'TR': 81, 'BG': 28, 'GB': 12, 'IE': 26}[d.get('country', 'TR')];
     }
 
     function validProfile() {
@@ -165,7 +165,7 @@ service cloud.firestore {
         && d.paid is bool
         && (d.paid ? (d.price is int && d.price >= 1 && d.price <= 100000) : d.price == null)
         && validCountry(d)
-        && d.currency == (d.get('country', 'TR') == 'BG' ? 'EUR' : 'TRY')
+        && d.currency == {'TR': 'TRY', 'BG': 'EUR', 'GB': 'GBP', 'IE': 'EUR'}[d.get('country', 'TR')]
         && d.description is string && d.description.size() <= 2000
         && d.status in ['open', 'full', 'closed']
         && d.updatedAt == request.time;

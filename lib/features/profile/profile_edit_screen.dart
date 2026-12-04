@@ -52,8 +52,8 @@ class _ProfileEditScreenState extends State<ProfileEditScreen> {
     _roles = {...?p?.roles};
     _systems = {...?p?.systems};
     _platforms = {...?p?.platforms};
-    final deviceLang = WidgetsBinding.instance.platformDispatcher.locale.languageCode;
-    _country = p?.country ?? countryForLanguage(deviceLang);
+    final deviceLocale = WidgetsBinding.instance.platformDispatcher.locale;
+    _country = p?.country ?? countryForLocale(deviceLocale.languageCode, deviceLocale.countryCode);
     _cityCode = p?.cityCode;
     _district = p?.district;
   }
