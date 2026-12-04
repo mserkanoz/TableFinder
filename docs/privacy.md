@@ -4,7 +4,7 @@ title: TableFinder – Gizlilik Politikası / Privacy Policy
 
 # TableFinder Gizlilik Politikası
 
-**Son güncelleme:** 30 Eylül 2026
+**Son güncelleme:** 4 Aralık 2026
 
 Bu politika, TableFinder mobil uygulamasının ("Uygulama") hangi kişisel verileri topladığını, bunları nasıl kullandığını ve haklarını açıklar. Uygulama, masaüstü rol yapma oyunu (FRP) oyuncularının ve oyun yöneticilerinin (DM/GM) birbirini bulmasını sağlar.
 
@@ -43,7 +43,7 @@ Uygulama, Google LLC'nin **Firebase** hizmetlerini kullanır:
 - **Firebase Authentication:** Google ile giriş. Kimlik verileri Google'ın küresel altyapısında işlenir.
 - **Cloud Firestore:** Profil, ilan ve diğer uygulama verileri. Veritabanı **Frankfurt, Almanya (Avrupa Birliği)** bölgesindedir.
 
-Bu nedenle verilerin Türkiye dışındaki sunucularda saklanır. Google'ın gizlilik politikası: https://policies.google.com/privacy
+Bu nedenle verilerin, bulunduğun ülkeden farklı bir ülkedeki sunucularda saklanabilir. Google'ın gizlilik politikası: https://policies.google.com/privacy
 
 ## 4. Saklama süresi
 
@@ -62,7 +62,7 @@ Uygulama yalnızca **18 yaş ve üzeri** kişiler içindir. 18 yaşından küç�
 
 ## 7. Hakların
 
-6698 sayılı Kişisel Verilerin Korunması Kanunu (KVKK) ve Avrupa Birliği Genel Veri Koruma Tüzüğü (GDPR) kapsamında; verilerinin işlenip işlenmediğini öğrenme, bunlara erişme, düzeltilmesini veya silinmesini isteme, işlenmesine itiraz etme ve şikâyette bulunma haklarına sahipsin. Profil bilgilerini uygulama içinden her zaman düzenleyebilir, hesabını silebilirsin. Diğer talepler için: support@tablefinder.app
+Bulunduğun ülkeye göre 6698 sayılı Kişisel Verilerin Korunması Kanunu (KVKK), Avrupa Birliği Genel Veri Koruma Tüzüğü (GDPR) veya Birleşik Krallık GDPR'ı ve 2018 Veri Koruma Yasası (UK GDPR) kapsamında; verilerinin işlenip işlenmediğini öğrenme, bunlara erişme, düzeltilmesini veya silinmesini isteme, işlenmesine itiraz etme ve şikâyette bulunma haklarına sahipsin. Şikâyetini ülkendeki veri koruma kurumuna iletebilirsin: Türkiye'de Kişisel Verileri Koruma Kurumu, Bulgaristan'da Kişisel Verilerin Korunması Komisyonu (CPDP), İrlanda'da Data Protection Commission, Birleşik Krallık'ta Information Commissioner's Office (ICO). Profil bilgilerini uygulama içinden her zaman düzenleyebilir, hesabını silebilirsin. Diğer talepler için: support@tablefinder.app
 
 ## 8. Değişiklikler
 
@@ -72,7 +72,7 @@ Bu politika güncellenebilir. Önemli değişiklikler (ör. reklam veya ücretli
 
 # TableFinder Privacy Policy
 
-**Last updated:** September 30, 2026
+**Last updated:** 4 December 2026
 
 This policy explains what personal data the TableFinder mobile app ("App") collects, how it is used, and your rights. The App helps tabletop role-playing game players and game masters (DM/GM) find each other.
 
@@ -111,7 +111,7 @@ The App uses Google LLC's **Firebase** services:
 - **Firebase Authentication:** Google sign-in. Identity data is processed on Google's global infrastructure.
 - **Cloud Firestore:** Profile, listing and other app data, stored in **Frankfurt, Germany (European Union)**.
 
-Your data is therefore stored on servers outside Turkey. Google's privacy policy: https://policies.google.com/privacy
+Your data may therefore be stored on servers outside your own country. Google's privacy policy: https://policies.google.com/privacy
 
 ## 4. Retention
 
@@ -130,7 +130,7 @@ The App is for people **18 years of age or older** only. Accounts found to belon
 
 ## 7. Your rights
 
-Under Turkey's Personal Data Protection Law No. 6698 (KVKK) and the EU General Data Protection Regulation (GDPR), you have the right to know whether your data is processed, to access it, to request correction or deletion, to object to processing, and to lodge a complaint. You can edit your profile or delete your account in the App at any time. For other requests: support@tablefinder.app
+Depending on where you live, under Turkey's Personal Data Protection Law No. 6698 (KVKK), the EU General Data Protection Regulation (GDPR), or the UK GDPR and the Data Protection Act 2018, you have the right to know whether your data is processed, to access it, to request correction or deletion, to object to processing, and to lodge a complaint. You can complain to the data protection authority in your country: the Personal Data Protection Authority (KVKK) in Turkey, the Commission for Personal Data Protection (CPDP) in Bulgaria, the Data Protection Commission in Ireland, or the Information Commissioner's Office (ICO) in the United Kingdom. You can edit your profile or delete your account in the App at any time. For other requests: support@tablefinder.app
 
 ## 8. Changes
 
