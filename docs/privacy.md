@@ -4,7 +4,7 @@ title: TableFinder – Gizlilik Politikası / Privacy Policy
 
 # TableFinder Gizlilik Politikası
 
-**Son güncelleme:** 4 Aralık 2026
+**Son güncelleme:** 7 Aralık 2026
 
 Bu politika, TableFinder mobil uygulamasının ("Uygulama") hangi kişisel verileri topladığını, bunları nasıl kullandığını ve haklarını açıklar. Uygulama, masaüstü rol yapma oyunu (FRP) oyuncularının ve oyun yöneticilerinin (DM/GM) birbirini bulmasını sağlar.
 
@@ -72,7 +72,7 @@ Bu politika güncellenebilir. Önemli değişiklikler (ör. reklam veya ücretli
 
 # TableFinder Privacy Policy
 
-**Last updated:** 4 December 2026
+**Last updated:** 7 December 2026
 
 This policy explains what personal data the TableFinder mobile app ("App") collects, how it is used, and your rights. The App helps tabletop role-playing game players and game masters (DM/GM) find each other.
 
