@@ -269,6 +269,11 @@
   "countryFieldLabel": "Country",
   "countryTurkey": "Turkey",
   "countryBulgaria": "Bulgaria",
+  "countryUnitedKingdom": "United Kingdom",
+  "countryIreland": "Ireland",
+  "regionLabel": "Region",
+  "countyLabel": "County",
+  "townLabel": "Town or city",
   "systemUndecided": "Not sure yet / new to RPGs",
   "allSystems": "All systems ({count})…",
   "@allSystems": {

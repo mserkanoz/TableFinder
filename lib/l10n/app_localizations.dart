@@ -1240,6 +1240,36 @@ abstract class AppLocalizations {
   /// **'Bulgaria'**
   String get countryBulgaria;
 
+  /// No description provided for @countryUnitedKingdom.
+  ///
+  /// In en, this message translates to:
+  /// **'United Kingdom'**
+  String get countryUnitedKingdom;
+
+  /// No description provided for @countryIreland.
+  ///
+  /// In en, this message translates to:
+  /// **'Ireland'**
+  String get countryIreland;
+
+  /// No description provided for @regionLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Region'**
+  String get regionLabel;
+
+  /// No description provided for @countyLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'County'**
+  String get countyLabel;
+
+  /// No description provided for @townLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Town or city'**
+  String get townLabel;
+
   /// No description provided for @systemUndecided.
   ///
   /// In en, this message translates to:

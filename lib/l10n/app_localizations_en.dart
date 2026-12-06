@@ -624,6 +624,21 @@ class AppLocalizationsEn extends AppLocalizations {
   String get countryBulgaria => 'Bulgaria';
 
   @override
+  String get countryUnitedKingdom => 'United Kingdom';
+
+  @override
+  String get countryIreland => 'Ireland';
+
+  @override
+  String get regionLabel => 'Region';
+
+  @override
+  String get countyLabel => 'County';
+
+  @override
+  String get townLabel => 'Town or city';
+
+  @override
   String get systemUndecided => 'Not sure yet / new to RPGs';
 
   @override

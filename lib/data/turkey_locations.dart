@@ -14,7 +14,14 @@ class Province {
 
 const _trAlphabet = 'abcçdefgğhıijklmnoöprsştuüvyz';
 
-String _trLower(String s) => s.replaceAll('I', 'ı').replaceAll('İ', 'i').toLowerCase();
+// Irish fadas sort with their plain letters (Dún Laoghaire next to Dundalk).
+const _fadas = {'á': 'a', 'é': 'e', 'í': 'i', 'ó': 'o', 'ú': 'u'};
+
+String _trLower(String s) => s
+    .replaceAll('I', 'ı')
+    .replaceAll('İ', 'i')
+    .toLowerCase()
+    .replaceAllMapped(RegExp('[áéíóú]'), (m) => _fadas[m[0]]!);
 
 /// Orders strings by the Turkish alphabet (ç after c, ı before i, etc.).
 int compareTurkish(String a, String b) {
